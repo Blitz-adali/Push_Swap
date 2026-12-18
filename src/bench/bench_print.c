@@ -29,13 +29,17 @@ static void	print_strategy(t_bench *bench)
 {
 	putstr_fd("strategy: ", 2);
 	if (bench->used == STRAT_SIMPLE)
-		putstr_fd("simple", 2);
+		putstr_fd("simple-bubble", 2);
 	else if (bench->used == STRAT_MEDIUM)
-		putstr_fd("medium", 2);
+		putstr_fd("chunk", 2);
 	else if (bench->used == STRAT_COMPLEX)
-		putstr_fd("complex", 2);
+		putstr_fd("radix", 2);
+	else if (bench->used == STRAT_INSERTION)
+		putstr_fd("simple-insertion", 2);
+	else if (bench->used == STRAT_SELECTION)
+		putstr_fd("simple-selection", 2);
 	else
-		putstr_fd("adaptive", 2);
+		putstr_fd("adaptive (small sort or already sorted)", 2);
 	putstr_fd("\nclass: ", 2);
 	if (bench->class_name)
 		putstr_fd(bench->class_name, 2);

@@ -14,6 +14,8 @@ SRCS= \
 	src/parsing/flags.c \
 	src/stack/stack_build.c \
 	src/stack/stack_free.c \
+	src/algorithms/simple/insertion_sort.c \
+	src/algorithms/simple/selection_sort.c \
 	src/algorithms/simple/bubble_sort.c \
 	src/algorithms/simple/sort_small.c \
 	src/algorithms/medium/chunks_algo.c \
@@ -25,7 +27,6 @@ SRCS= \
 	src/bench/bench_count.c \
 	src/utils/ft_split.c \
 	src/utils/ft_atoi.c\
-	src/utils/check_duplicate.c\
 	src/utils/make_indexing.c
 
 OBJS=$(SRCS:.c=.o)
@@ -43,7 +44,15 @@ fclean: clean
 
 re: fclean all
 
-%.o: %.c
+%.o: %.c include/push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 .PHONY: all clean fclean re
+
+test: $(NAME)
+	python3 tests/check.py
+
+benchmark: $(NAME)
+	python3 tests/check.py --benchmark
+
+.PHONY: test benchmark

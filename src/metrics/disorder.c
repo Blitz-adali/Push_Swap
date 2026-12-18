@@ -59,42 +59,12 @@ static int	handle_small_sorts(t_stack *a, t_stack *b)
 	return (1);
 }
 
-static void	set_adaptive_bench(t_stack *a, double disorder, const char *class)
-{
-	if (!a->bench)
-		return ;
-	a->bench->disorder = disorder;
-	a->bench->used = STRAT_ADAPTIVE;
-	a->bench->class_name = class;
-}
-
-static void	run_adaptive(t_stack *a, t_stack *b)
-{
-	double	disorder;
-
-	disorder = compute_disorder(a);
-	if (disorder < 0.2)
-	{
-		set_adaptive_bench(a, disorder, "O(n)");
-		bubble_sort(a, b);
-	}
-	else if (disorder < 0.5)
-	{
-		set_adaptive_bench(a, disorder, "O(n*sqrt(n))");
-		push_swap_chunks(a, b);
-	}
-	else
-	{
-		set_adaptive_bench(a, disorder, "O(n*log(n))");
-		radix_sort(a, b);
-	}
-}
-
 void	sort_dispatcher(t_stack *a, t_stack *b)
 {
 	if (is_sorted(a))
 		return ;
 	if (handle_small_sorts(a, b))
 		return ;
-	run_adaptive(a, b);
+	a->bench->used = STRAT_MEDIUM;
+	push_swap_chunks(a, b);
 }

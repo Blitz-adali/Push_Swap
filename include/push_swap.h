@@ -54,7 +54,9 @@ typedef enum e_strategy
 	STRAT_ADAPTIVE,
 	STRAT_SIMPLE,
 	STRAT_MEDIUM,
-	STRAT_COMPLEX
+	STRAT_COMPLEX,
+	STRAT_INSERTION,
+	STRAT_SELECTION
 }	t_strategy;
 
 typedef struct s_bench
@@ -116,6 +118,9 @@ void	error_exit(t_stack *stack);
 void	push_swap_chunks(t_stack*a, t_stack*b);
 void	push_to_b(t_stack*a, t_stack*b, int chunk_size);
 void	back_to_a(t_stack*a, t_stack*b);
+void	print_help(void);
+void	insertion_sort(t_stack *a, t_stack *b);
+void	selection_sort(t_stack *a, t_stack *b);
 void	bubble_sort(t_stack*a, t_stack*b);
 void	radix_sort(t_stack*a, t_stack*b);
 int		get_position(t_node*top, int target_index);
@@ -136,6 +141,4 @@ void	putstr_fd(const char *s, int fd);
 void	putnbr_fd(long n, int fd);
 void	bench_print(t_bench *bench);
 void	bench_count(t_bench *bench, t_op op);
-int		*stack_to_sorted_array(t_stack *a);
-void	check_dup(int *array, int size, t_stack *a);
 #endif
