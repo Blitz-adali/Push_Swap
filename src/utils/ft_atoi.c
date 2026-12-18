@@ -31,6 +31,8 @@ long	ft_atoi(const char *str)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
+		if (sum > (2147483648L - (str[i] - '0')) / 10)
+			return (2147483648L);
 		sum = (sum * 10) + (str[i] - '0');
 		i++;
 	}

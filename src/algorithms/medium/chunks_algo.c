@@ -16,7 +16,6 @@ void	push_swap_chunks(t_stack*a, t_stack*b)
 {
 	int	chunk_size;
 
-	make_indexing(a);
 	chunk_size = calculate_chunk(a->size);
 	push_to_b(a, b, chunk_size);
 	back_to_a(a, b);

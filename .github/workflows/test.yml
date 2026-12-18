@@ -1,0 +1,21 @@
+name: Push Swap checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and independently replay all algorithms
+        run: make test
+      - name: Build with address and undefined behavior sanitizers
+        run: >-
+          clang -Wall -Wextra -Werror -Iinclude -g
+          -fsanitize=address,undefined -fno-omit-frame-pointer
+          $(find src -name '*.c') -o /tmp/push_swap_asan
+      - name: Replay with sanitizers and leak detection
+        env:
+          PUSH_SWAP: /tmp/push_swap_asan
+          ASAN_OPTIONS: detect_leaks=1
+        run: python3 tests/check.py --quick

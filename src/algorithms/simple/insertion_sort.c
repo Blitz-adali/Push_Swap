@@ -1,31 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_duplicate.c                                  :+:      :+:    :+:   */
+/*   insertion_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raaalali <raaalali@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/21 12:18:45 by raaalali          #+#    #+#             */
-/*   Updated: 2026/01/21 12:18:48 by raaalali         ###   ########.fr       */
+/*   Created: 2026/12/18 21:15:00 by raaalali          #+#    #+#             */
+/*   Updated: 2026/12/18 21:15:00 by raaalali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	check_dup(int *array, int size, t_stack *a)
+/* Keep B descending. Rotate past larger values, insert, restore the top. */
+void	insertion_sort(t_stack *a, t_stack *b)
 {
-	int	i;
+	int	rotations;
+	int	remaining;
 
-	if (size < 2)
-		return ;
-	i = 0;
-	while (i < size - 1)
+	while (a->size)
 	{
-		if (array[i] == array[i + 1])
+		rotations = 0;
+		remaining = b->size;
+		while (remaining-- > 0 && b->top->index > a->top->index)
 		{
-			free(array);
-			error_exit(a);
+			rb(b);
+			rotations++;
 		}
-		i++;
+		pb(a, b);
+		while (rotations-- > 0)
+			rrb(b);
 	}
+	while (b->size)
+		pa(a, b);
 }

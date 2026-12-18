@@ -14,28 +14,22 @@
 
 void	make_indexing(t_stack *a)
 {
-	int		*sorted_tmp;
-	int		i;
 	t_node	*current;
+	t_node	*other;
 
-	sorted_tmp = stack_to_sorted_array(a);
-	if (!sorted_tmp)
-		error_exit(a);
-	check_dup(sorted_tmp, a->size, a);
 	current = a->top;
 	while (current)
 	{
-		i = 0;
-		while (i < a->size)
+		current->index = 0;
+		other = a->top;
+		while (other)
 		{
-			if (current->value == sorted_tmp[i])
-			{
-				current->index = i;
-				break ;
-			}
-			i++;
+			if (other != current && other->value == current->value)
+				error_exit(a);
+			if (other->value < current->value)
+				current->index++;
+			other = other->next;
 		}
 		current = current->next;
 	}
-	free(sorted_tmp);
 }

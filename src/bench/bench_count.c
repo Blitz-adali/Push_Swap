@@ -22,6 +22,8 @@ static void	inc(t_bench *bench, long *x)
 
 void	bench_count(t_bench *bench, t_op op)
 {
+	if (!bench || !bench->enabled)
+		return ;
 	if (op == OP_SA)
 		inc(bench, &bench->sa);
 	else if (op == OP_SB)
